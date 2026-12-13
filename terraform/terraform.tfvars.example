@@ -1,0 +1,14 @@
+location            = "eastus"
+resource_group_name = "rg-azure-demo"
+admin_username      = "azureuser"
+vm_size             = "Standard_B2s"
+container_name      = "app-data"
+
+# Public IP is disabled by default. If enabled, set admin_ssh_cidr to your own
+# trusted public IP in CIDR form, usually x.x.x.x/32. Never use 0.0.0.0/0.
+enable_public_ip = false
+# admin_ssh_cidr = "203.0.113.10/32"
+
+# Provide the public half of your SSH key via TF_VAR_admin_ssh_public_key or
+# add it here locally (do not commit private keys or real secrets).
+# admin_ssh_public_key = "ssh-ed25519 REPLACE_WITH_YOUR_PUBLIC_KEY"

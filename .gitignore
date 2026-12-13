@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+azure-report/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+terraform.tfvars
+terraform.tfvars.json

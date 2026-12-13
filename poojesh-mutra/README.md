@@ -30,7 +30,7 @@ ssh-keygen -t ed25519 -f "$HOME/.ssh/id_ed25519"
 
 ## Initialize and deploy
 
-From the `terraform` folder, make a local copy of `terraform.tfvars.example` as `terraform.tfvars` and adjust the region, resource names, and VM sizing as needed. Supply the public key without checking it into source control:
+From the `poojesh-mutra` folder, make a local copy of `terraform.tfvars.example` as `terraform.tfvars` and adjust the region, resource names, and VM sizing as needed. Supply the public key without checking it into source control:
 
 ```powershell
 $env:TF_VAR_admin_ssh_public_key = (Get-Content "$HOME/.ssh/id_ed25519.pub" -Raw).Trim()

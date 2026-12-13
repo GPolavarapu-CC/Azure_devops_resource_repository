@@ -24,9 +24,13 @@ Permissions are evaluated independently. A missing permission is recorded in `re
 
 1. Install the requirements in your chosen Python environment.
 2. Sign in with `az login` using an identity that has the permissions above.
-3. Run `python azure_reporting.py` from this folder.
+3. Run `python -m azure_reports` from this folder. The existing `python azure_reporting.py` command remains as a compatibility launcher.
 
 By default, output goes to `azure-report/`. Override the date range or output folder with `--start-date YYYY-MM-DD`, `--end-date YYYY-MM-DD`, and `--output-dir PATH`. Use `--subscriptions ID1,ID2` to limit the run to selected subscription IDs.
+
+## Reporting code layout
+
+The reporting implementation is split into the `azure_reports/` package: Azure authentication and HTTP handling in `azure_client.py`, billing in `billing.py`, resource inventory and activity in `resources.py`, directory users in `users.py`, CSV formatting in `csv_export.py`, and command-line orchestration in `cli.py`. Run it as a module with `python -m azure_reports`; `azure_reporting.py` is retained as a thin compatibility entry point.
 
 ## Important date-range limitations
 
@@ -37,4 +41,4 @@ By default, output goes to `azure-report/`. Override the date range or output fo
 
 ## Terraform infrastructure example
 
-The [Terraform configuration](terraform/README.md) provisions a private Blob Storage container, virtual network, network security group, and Ubuntu Linux VM. Public IP access is off by default; deployment steps, SSH-key setup, cost notes, and cleanup instructions are in the Terraform guide.
+The [Terraform configuration](poojesh-mutra/README.md) provisions a private Blob Storage container, virtual network, network security group, and Ubuntu Linux VM. Public IP access is off by default; deployment steps, SSH-key setup, cost notes, and cleanup instructions are in the Terraform guide.
